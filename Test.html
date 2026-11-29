@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Series | Alpha-2</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0f0a1a;
+            --card: rgba(28, 18, 45, 0.92);
+            --text: #f3e8ff;
+            --muted: #c4b5fd;
+            --primary: #a855f7;
+            --secondary: #e879f9;
+            --accent: #c084fc;
+            --border: rgba(168, 85, 247, 0.25);
+            --shadow: 0 10px 30px rgba(168, 85, 247, 0.18);
+            --neon: 0 0 18px rgba(232, 121, 249, 0.45);
+        }
+
+        body.light-mode {
+            --bg: #f5f0ff;
+            --card: rgba(255, 255, 255, 0.95);
+            --text: #1e1035;
+            --muted: #6b5b8a;
+            --primary: #7c3aed;
+            --secondary: #a855f7;
+            --accent: #c084fc;
+            --border: rgba(124, 58, 237, 0.18);
+            --shadow: 0 10px 30px rgba(124, 58, 237, 0.12);
+            --neon: 0 0 14px rgba(168, 85, 247, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Background */
+        .background-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                linear-gradient(rgba(15, 8, 30, 0.88), rgba(20, 10, 40, 0.92)),
+                radial-gradient(ellipse at 20% 20%, rgba(168, 85, 247, 0.18), transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(232, 121, 249, 0.12), transparent 45%),
+                #0a0614;
+        }
+
+        body.light-mode .background-layer {
+            background:
+                linear-gradient(rgba(245, 240, 255, 0.92), rgba(240, 235, 255, 0.95)),
+                radial-gradient(ellipse at 20% 20%, rgba(168, 85, 247, 0.12), transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(232, 121, 249, 0.08), transparent 45%),
+                #f5f0ff;
+        }
+
+        /* Loading screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #12081f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.6s, visibility 0.6s;
+        }
+
+        #loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-icon {
+            font-size: 55px;
+            animation: neonPulse 1.3s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px #e879f9);
+        }
+
+        #loader p {
+            color: #e9d5ff;
+            margin-top: 15px;
+            letter-spacing: 3px;
+            font-size: 13px;
+            text-shadow: 0 0 10px rgba(232, 121, 249, 0.6);
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.85; }
+        }
+
+        /* Mouse glow */
+        #mouseGlow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle, rgba(232, 121, 249, 0.18), transparent 70%);
+            transform: translate(-50%, -50%);
+        }
+
+        /* Header */
+        .topbar {
+            padding: 16px 0;
+            background: rgba(15, 8, 30, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        body.light-mode .topbar {
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .brand {
+            color: #f3e8ff;
+            font-weight: 800;
+            font-size: 21px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-shadow: 0 0 12px rgba(232, 121, 249, 0.5);
+        }
+
+        body.light-mode .brand {
+            color: #1e1035;
+            text-shadow: none;
+        }
+
+        .header-btn {
+            border: 1px solid rgba(232, 121, 249, 0.5);
+            color: #f3e8ff;
+            background: transparent;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .header-btn:hover {
+            background: #a855f7;
+            color: white;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+        }
+
+        body.light-mode .header-btn {
+            border-color: rgba(124, 58, 237, 0.4);
+            color: #1e1035;
+        }
+
+        body.light-mode .header-btn:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 65px 15px 45px;
+        }
+
+        body.light-mode .hero {
+            color: #1e1035;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            animation: fadeDown 0.9s ease;
+            text-shadow: 0 0 20px rgba(232, 121, 249, 0.4);
+        }
+
+        body.light-mode .hero h1 {
+            text-shadow: none;
+        }
+
+        .hero p {
+            color: #e9d5ff;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        body.light-mode .hero p {
+            color: #5b4a7a;
+        }
+
+        .test-icon {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            background: linear-gradient(135deg, #e879f9, #7c3aed);
+            box-shadow: 0 0 40px rgba(232, 121, 249, 0.55);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Neon bars */
+        .neon-bars {
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            gap: 9px;
+            height: 45px;
+            margin: 25px auto 0;
+        }
+
+        .neon-bars span {
+            width: 10px;
+            border-radius: 5px 5px 0 0;
+            background: linear-gradient(to top, #7c3aed, #e879f9);
+            box-shadow: 0 0 10px rgba(232, 121, 249, 0.6);
+            animation: barGrowth 1.5s ease-in-out infinite alternate;
+        }
+
+        .neon-bars span:nth-child(1) { height: 18px; }
+        .neon-bars span:nth-child(2) { height: 28px; animation-delay: .2s; }
+        .neon-bars span:nth-child(3) { height: 23px; animation-delay: .4s; }
+        .neon-bars span:nth-child(4) { height: 40px; animation-delay: .6s; }
+        .neon-bars span:nth-child(5) { height: 32px; animation-delay: .8s; }
+
+        @keyframes barGrowth {
+            from { transform: scaleY(.65); }
+            to { transform: scaleY(1); }
+        }
+
+        /* Main content */
+        .main-content {
+            background: var(--bg);
+            padding: 35px 0 65px;
+            border-radius: 35px 35px 0 0;
+            min-height: 600px;
+        }
+
+        .section-heading {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* Clock */
+        .clock-box {
+            color: #e9d5ff;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            text-shadow: 0 0 8px rgba(232, 121, 249, 0.3);
+        }
+
+        body.light-mode .clock-box {
+            color: #5b4a7a;
+            text-shadow: none;
+        }
+
+        /* Search */
+        .search-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 18px;
+            color: var(--text);
+            width: 100%;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(232, 121, 249, 0.2), var(--neon);
+        }
+
+        /* Study card */
+        .study-card {
+            height: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        .study-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .study-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(232, 121, 249, 0.55);
+            box-shadow: 0 18px 40px rgba(168, 85, 247, 0.25), 0 0 20px rgba(232, 121, 249, 0.2);
+        }
+
+        .study-card a {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            height: 100%;
+        }
+
+        .study-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .study-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .image-wrap {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 8, 30, 0.55), transparent 60%);
+            pointer-events: none;
+        }
+
+        body.light-mode .image-wrap::after {
+            background: linear-gradient(to top, rgba(30, 16, 53, 0.25), transparent 60%);
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .test-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(232, 121, 249, 0.2));
+            border: 1px solid rgba(232, 121, 249, 0.35);
+            color: #e9d5ff;
+            margin-bottom: 8px;
+        }
+
+        body.light-mode .test-badge {
+            color: #5b21b6;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(232, 121, 249, 0.12));
+        }
+
+        /* No results */
+        #noResults {
+            display: none;
+            text-align: center;
+            padding: 40px 15px;
+            color: var(--muted);
+        }
+
+        /* Progress bar */
+        #readingProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, #7c3aed, #e879f9);
+            box-shadow: 0 0 10px rgba(232, 121, 249, 0.7);
+            z-index: 10000;
+        }
+
+        /* Back to top */
+        #backToTop {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: white;
+            font-size: 20px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #backToTop:hover {
+            box-shadow: 0 0 25px rgba(232, 121, 249, 0.7);
+            transform: scale(1.08);
+        }
+
+        footer {
+            background: #0d0618;
+            color: #d8b4fe;
+            padding: 25px 15px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid rgba(168, 85, 247, 0.25);
+        }
+
+        body.light-mode footer {
+            background: #1e1035;
+            color: #e9d5ff;
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding-top: 45px;
+            }
+
+            .study-card img {
+                height: 190px;
+            }
+
+            .brand {
+                font-size: 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="readingProgress"></div>
+<div class="background-layer"></div>
+<div id="mouseGlow"></div>
+
+<!-- Loading Screen -->
+<div id="loader">
+    <div class="loader-icon">📝</div>
+    <p>LOADING TESTS...</p>
+</div>
+
+<!-- Header -->
+<header class="topbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <a href="index.html" class="brand">ALPHA-2</a>
+
+        <div class="d-flex gap-2">
+            <a href="index.html" class="header-btn">← Home</a>
+            <button class="header-btn" id="themeToggle" type="button">☀️ Light Mode</button>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="test-icon">✍️</div>
+
+    <h1>Test Series</h1>
+
+    <p>
+        Practice Economy tests, MCQs and full-length papers.
+        Strengthen concepts with regular evaluation and revision.
+    </p>
+
+    <div class="neon-bars">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="clock-box">
+        <span id="dateTime"></span>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+
+        <!-- Search -->
+        <div class="mb-4">
+            <input type="text"
+                   id="searchInput"
+                   class="search-box"
+                   placeholder="🔍 Search tests..."
+                   aria-label="Search tests">
+        </div>
+
+        <!-- Heading -->
+        <div class="mb-4">
+            <h4 class="section-heading mb-0">📋 Available Tests</h4>
+        </div>
+
+        <!-- Test Cards -->
+        <div class="row g-4" id="studyGrid">
+
+            <!-- Test 1 -->
+            <div class="col-12 col-sm-6 col-lg-4 study-item"
+                 data-title="test 1 national income gdp basic concepts">
+                <div class="study-card">
+                    <a href="Test-1.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/736x/07/a8/01/07a801f9f69cc860733fc1cd634ffbb7.jpg"
+                                 alt="Test 1"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge">TEST 01</span>
+                            <h4 class="card-title">National Income Basics</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Test 2 -->
+            <div class="col-12 col-sm-6 col-lg-4 study-item"
+                 data-title="test 2 poverty unemployment schemes">
+                <div class="study-card">
+                    <a href="Test-2.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/1200x/61/c3/ad/61c3ad417c91b14b1b4a7015305c5fbc.jpg"
+                                 alt="Test 2"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge">TEST 02</span>
+                            <h4 class="card-title">Poverty & Unemployment</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Test 3 -->
+            <div class="col-12 col-sm-6 col-lg-4 study-item"
+                 data-title="test 3 tax structure gst direct indirect">
+                <div class="study-card">
+                    <a href="Test-3.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/236x/99/61/df/9961dfc99640aa2dfdb766aec7783cfd.jpg"
+                                 alt="Test 3"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge">TEST 03</span>
+                            <h4 class="card-title">Tax Structure in India</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Test 4 -->
+            <div class="col-12 col-sm-6 col-lg-4 study-item"
+                 data-title="test 4 banking rbi monetary policy">
+                <div class="study-card">
+                    <a href="Test-4.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/1200x/50/af/68/50af6889ea017d48e810d47a4c84a38e.jpg"
+                                 alt="Test 4"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge">TEST 04</span>
+                            <h4 class="card-title">Banking & Monetary Policy</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Test 5 -->
+            <div class="col-12 col-sm-6 col-lg-4 study-item"
+                 data-title="test 5 inflation types measurement effects">
+                <div class="study-card">
+                    <a href="Test-5.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/236x/a4/96/d3/a496d38fb5121f7707137c05b86794cf.jpg"
+                                 alt="Test 5"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge">TEST 05</span>
+                            <h4 class="card-title">Inflation</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Test 6 -->
+            <div class="col-12 col-sm-6 col-lg-4 study-item"
+                 data-title="test 6 full length mixed economy paper">
+                <div class="study-card">
+                    <a href="Test-6.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/1200x/84/dd/dd/84dddd816ae318e60e6ffc757ba1ae1a.jpg"
+                                 alt="Test 6"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge">TEST 06</span>
+                            <h4 class="card-title">Full Length Economy Paper</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- No Results -->
+        <div id="noResults">
+            <h5>No tests found!</h5>
+            <p>Try another search term.</p>
+        </div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer>
+    <p class="mb-1">📝 Alpha-2 Test Series</p>
+    <p class="mb-0">Practice • Evaluate • Improve</p>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" title="Back to top" aria-label="Back to top">↑</button>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Loading Screen
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            document.getElementById("loader").classList.add("hide");
+        }, 500);
+    });
+
+    // Dark / Light Mode (default is dark neon)
+    const themeToggle = document.getElementById("themeToggle");
+
+    if (localStorage.getItem("alpha2-test-theme") === "light") {
+        document.body.classList.add("light-mode");
+        themeToggle.textContent = "🌙 Dark Mode";
+    }
+
+    themeToggle.addEventListener("click", function () {
+        document.body.classList.toggle("light-mode");
+        const isLight = document.body.classList.contains("light-mode");
+        localStorage.setItem("alpha2-test-theme", isLight ? "light" : "dark");
+        themeToggle.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+    });
+
+    // Live Date and Time
+    function updateClock() {
+        const now = new Date();
+        document.getElementById("dateTime").textContent =
+            now.toLocaleDateString("en-IN", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }) + " | " +
+            now.toLocaleTimeString("en-IN");
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Search Function
+    const searchInput = document.getElementById("searchInput");
+    const studyItems = document.querySelectorAll(".study-item");
+    const noResults = document.getElementById("noResults");
+
+    function filterCards() {
+        const searchText = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        studyItems.forEach(function (item) {
+            const title = item.dataset.title.toLowerCase();
+            const show = title.includes(searchText);
+            item.style.display = show ? "" : "none";
+            if (show) visibleCount++;
+        });
+
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterCards);
+
+    // Card Reveal Animation
+    const cardObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".study-card").forEach(function (card) {
+        cardObserver.observe(card);
+    });
+
+    // Mouse Following Glow
+    const mouseGlow = document.getElementById("mouseGlow");
+    document.addEventListener("mousemove", function (event) {
+        mouseGlow.style.left = event.clientX + "px";
+        mouseGlow.style.top = event.clientY + "px";
+    });
+
+    // Scroll Progress and Back to Top
+    const progress = document.getElementById("readingProgress");
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", function () {
+        const scrollTop = window.scrollY;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percentage = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+        progress.style.width = percentage + "%";
+        backToTop.style.display = scrollTop > 350 ? "block" : "none";
+    });
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Open PDFs inside the Alpha-2 PDF reader
+    document.querySelectorAll(".study-item a").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            const pdfFile = link.getAttribute("href");
+            const topicTitle = link.querySelector(".card-title").textContent.trim();
+
+            const viewerURL = new URL("pdf-viewer.html", window.location.href);
+            viewerURL.searchParams.set("file", pdfFile);
+            viewerURL.searchParams.set("title", topicTitle);
+
+            window.location.href = viewerURL.href;
+        });
+    });
+</script>
+
+</body>
+</html>
