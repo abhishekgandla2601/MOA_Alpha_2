@@ -347,7 +347,7 @@
 
         .study-card img {
             width: 100%;
-            height: 220px;
+            height: 200px;
             object-fit: cover;
             transition: transform 0.5s;
         }
@@ -374,11 +374,11 @@
         }
 
         .card-body {
-            padding: 20px;
+            padding: 18px 16px;
         }
 
         .card-title {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             color: var(--text);
             margin: 0;
@@ -400,6 +400,25 @@
         body.light-mode .test-badge {
             color: #5b21b6;
             background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(232, 121, 249, 0.12));
+        }
+
+        /* Different badge colors for Question vs Key */
+        .badge-question {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.25));
+            border-color: rgba(139, 92, 246, 0.45);
+        }
+
+        .badge-key {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(244, 114, 182, 0.25));
+            border-color: rgba(244, 114, 182, 0.45);
+        }
+
+        body.light-mode .badge-question {
+            color: #4338ca;
+        }
+
+        body.light-mode .badge-key {
+            color: #be185d;
         }
 
         /* No results */
@@ -466,7 +485,7 @@
             }
 
             .study-card img {
-                height: 190px;
+                height: 180px;
             }
 
             .brand {
@@ -518,7 +537,7 @@
     <h1>Test Series</h1>
 
     <p>
-        Practice Economy tests, MCQs and full-length papers.
+        Practice Economy tests with Question Papers and Answer Keys.
         Strengthen concepts with regular evaluation and revision.
     </p>
 
@@ -544,121 +563,236 @@
             <input type="text"
                    id="searchInput"
                    class="search-box"
-                   placeholder="🔍 Search tests..."
+                   placeholder="🔍 Search tests (e.g. Test 1, Key, National Income)..."
                    aria-label="Search tests">
         </div>
 
         <!-- Heading -->
         <div class="mb-4">
             <h4 class="section-heading mb-0">📋 Available Tests</h4>
+            <p class="muted small mt-1 mb-0">Each test has Question Paper + Answer Key</p>
         </div>
 
-        <!-- Test Cards -->
+        <!-- Test Cards - 2 per row -->
         <div class="row g-4" id="studyGrid">
 
-            <!-- Test 1 -->
-            <div class="col-12 col-sm-6 col-lg-4 study-item"
-                 data-title="test 1 national income gdp basic concepts">
+            <!-- ========== TEST 1 ========== -->
+            <!-- Question Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 1 question paper national income gdp basics">
                 <div class="study-card">
-                    <a href="Test-1.pdf">
+                    <a href="Test-1-Question.pdf">
                         <div class="image-wrap">
                             <img src="https://i.pinimg.com/736x/07/a8/01/07a801f9f69cc860733fc1cd634ffbb7.jpg"
-                                 alt="Test 1"
+                                 alt="Test 1 Question Paper"
                                  loading="lazy">
                         </div>
                         <div class="card-body text-center">
-                            <span class="test-badge">TEST 01</span>
-                            <h4 class="card-title">National Income Basics</h4>
+                            <span class="test-badge badge-question">QUESTION PAPER</span>
+                            <h4 class="card-title">Test 1 – National Income</h4>
                         </div>
                     </a>
                 </div>
             </div>
 
-            <!-- Test 2 -->
-            <div class="col-12 col-sm-6 col-lg-4 study-item"
-                 data-title="test 2 poverty unemployment schemes">
+            <!-- Key Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 1 key answer key national income gdp basics">
                 <div class="study-card">
-                    <a href="Test-2.pdf">
+                    <a href="Test-1-Key.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/736x/07/a8/01/07a801f9f69cc860733fc1cd634ffbb7.jpg"
+                                 alt="Test 1 Key"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge badge-key">ANSWER KEY</span>
+                            <h4 class="card-title">Test 1 – National Income</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========== TEST 2 ========== -->
+            <!-- Question Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 2 question paper poverty unemployment schemes">
+                <div class="study-card">
+                    <a href="Test-2-Question.pdf">
                         <div class="image-wrap">
                             <img src="https://i.pinimg.com/1200x/61/c3/ad/61c3ad417c91b14b1b4a7015305c5fbc.jpg"
-                                 alt="Test 2"
+                                 alt="Test 2 Question Paper"
                                  loading="lazy">
                         </div>
                         <div class="card-body text-center">
-                            <span class="test-badge">TEST 02</span>
-                            <h4 class="card-title">Poverty & Unemployment</h4>
+                            <span class="test-badge badge-question">QUESTION PAPER</span>
+                            <h4 class="card-title">Test 2 – Poverty & Unemployment</h4>
                         </div>
                     </a>
                 </div>
             </div>
 
-            <!-- Test 3 -->
-            <div class="col-12 col-sm-6 col-lg-4 study-item"
-                 data-title="test 3 tax structure gst direct indirect">
+            <!-- Key Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 2 key answer key poverty unemployment schemes">
                 <div class="study-card">
-                    <a href="Test-3.pdf">
+                    <a href="Test-2-Key.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/1200x/61/c3/ad/61c3ad417c91b14b1b4a7015305c5fbc.jpg"
+                                 alt="Test 2 Key"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge badge-key">ANSWER KEY</span>
+                            <h4 class="card-title">Test 2 – Poverty & Unemployment</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========== TEST 3 ========== -->
+            <!-- Question Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 3 question paper tax structure gst direct indirect">
+                <div class="study-card">
+                    <a href="Test-3-Question.pdf">
                         <div class="image-wrap">
                             <img src="https://i.pinimg.com/236x/99/61/df/9961dfc99640aa2dfdb766aec7783cfd.jpg"
-                                 alt="Test 3"
+                                 alt="Test 3 Question Paper"
                                  loading="lazy">
                         </div>
                         <div class="card-body text-center">
-                            <span class="test-badge">TEST 03</span>
-                            <h4 class="card-title">Tax Structure in India</h4>
+                            <span class="test-badge badge-question">QUESTION PAPER</span>
+                            <h4 class="card-title">Test 3 – Tax Structure</h4>
                         </div>
                     </a>
                 </div>
             </div>
 
-            <!-- Test 4 -->
-            <div class="col-12 col-sm-6 col-lg-4 study-item"
-                 data-title="test 4 banking rbi monetary policy">
+            <!-- Key Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 3 key answer key tax structure gst direct indirect">
                 <div class="study-card">
-                    <a href="Test-4.pdf">
+                    <a href="Test-3-Key.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/236x/99/61/df/9961dfc99640aa2dfdb766aec7783cfd.jpg"
+                                 alt="Test 3 Key"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge badge-key">ANSWER KEY</span>
+                            <h4 class="card-title">Test 3 – Tax Structure</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========== TEST 4 ========== -->
+            <!-- Question Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 4 question paper banking rbi monetary policy">
+                <div class="study-card">
+                    <a href="Test-4-Question.pdf">
                         <div class="image-wrap">
                             <img src="https://i.pinimg.com/1200x/50/af/68/50af6889ea017d48e810d47a4c84a38e.jpg"
-                                 alt="Test 4"
+                                 alt="Test 4 Question Paper"
                                  loading="lazy">
                         </div>
                         <div class="card-body text-center">
-                            <span class="test-badge">TEST 04</span>
-                            <h4 class="card-title">Banking & Monetary Policy</h4>
+                            <span class="test-badge badge-question">QUESTION PAPER</span>
+                            <h4 class="card-title">Test 4 – Banking & Monetary Policy</h4>
                         </div>
                     </a>
                 </div>
             </div>
 
-            <!-- Test 5 -->
-            <div class="col-12 col-sm-6 col-lg-4 study-item"
-                 data-title="test 5 inflation types measurement effects">
+            <!-- Key Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 4 key answer key banking rbi monetary policy">
                 <div class="study-card">
-                    <a href="Test-5.pdf">
+                    <a href="Test-4-Key.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/1200x/50/af/68/50af6889ea017d48e810d47a4c84a38e.jpg"
+                                 alt="Test 4 Key"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge badge-key">ANSWER KEY</span>
+                            <h4 class="card-title">Test 4 – Banking & Monetary Policy</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========== TEST 5 ========== -->
+            <!-- Question Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 5 question paper inflation types measurement effects">
+                <div class="study-card">
+                    <a href="Test-5-Question.pdf">
                         <div class="image-wrap">
                             <img src="https://i.pinimg.com/236x/a4/96/d3/a496d38fb5121f7707137c05b86794cf.jpg"
-                                 alt="Test 5"
+                                 alt="Test 5 Question Paper"
                                  loading="lazy">
                         </div>
                         <div class="card-body text-center">
-                            <span class="test-badge">TEST 05</span>
-                            <h4 class="card-title">Inflation</h4>
+                            <span class="test-badge badge-question">QUESTION PAPER</span>
+                            <h4 class="card-title">Test 5 – Inflation</h4>
                         </div>
                     </a>
                 </div>
             </div>
 
-            <!-- Test 6 -->
-            <div class="col-12 col-sm-6 col-lg-4 study-item"
-                 data-title="test 6 full length mixed economy paper">
+            <!-- Key Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 5 key answer key inflation types measurement effects">
                 <div class="study-card">
-                    <a href="Test-6.pdf">
+                    <a href="Test-5-Key.pdf">
                         <div class="image-wrap">
-                            <img src="https://i.pinimg.com/1200x/84/dd/dd/84dddd816ae318e60e6ffc757ba1ae1a.jpg"
-                                 alt="Test 6"
+                            <img src="https://i.pinimg.com/236x/a4/96/d3/a496d38fb5121f7707137c05b86794cf.jpg"
+                                 alt="Test 5 Key"
                                  loading="lazy">
                         </div>
                         <div class="card-body text-center">
-                            <span class="test-badge">TEST 06</span>
-                            <h4 class="card-title">Full Length Economy Paper</h4>
+                            <span class="test-badge badge-key">ANSWER KEY</span>
+                            <h4 class="card-title">Test 5 – Inflation</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========== TEST 6 ========== -->
+            <!-- Question Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 6 question paper full length mixed economy paper">
+                <div class="study-card">
+                    <a href="Test-6-Question.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/1200x/84/dd/dd/84dddd816ae318e60e6ffc757ba1ae1a.jpg"
+                                 alt="Test 6 Question Paper"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge badge-question">QUESTION PAPER</span>
+                            <h4 class="card-title">Test 6 – Full Length Paper</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Paper -->
+            <div class="col-12 col-md-6 study-item"
+                 data-title="test 6 key answer key full length mixed economy paper">
+                <div class="study-card">
+                    <a href="Test-6-Key.pdf">
+                        <div class="image-wrap">
+                            <img src="https://i.pinimg.com/1200x/84/dd/dd/84dddd816ae318e60e6ffc757ba1ae1a.jpg"
+                                 alt="Test 6 Key"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-body text-center">
+                            <span class="test-badge badge-key">ANSWER KEY</span>
+                            <h4 class="card-title">Test 6 – Full Length Paper</h4>
                         </div>
                     </a>
                 </div>
