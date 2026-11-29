@@ -398,6 +398,7 @@
     const file  = params.get('file');
     const title = params.get('title');
 
+    // ---------- ECONOMY FILES ----------
     const economyFiles = [
         'Economy Syllabus@Civils@Sarvan sir.pdf',
         'National Income Accounting.pdf',
@@ -406,6 +407,7 @@
         '1.TAX STRUCTURE IN INDIA.pdf'
     ];
 
+    // ---------- GEOGRAPHY FILES ----------
     const geographyFiles = [
         'Continental Drifting.pdf',
         'India Geography.pdf',
@@ -430,10 +432,44 @@
         'Earths Interior.pdf',
         'Earths Internal structure.pdf',
         'COMPOSITION AND STRUCTURE OF ATMOSPHERE.pdf',
-        'Classification of Climate.pdf'
+        'Classification of Climate.pdf',
+        'Major_Oberoi_Academy_Geography_Test_Alpha_2_India_Industries.pdf'
     ];
 
-    const allowedFiles = [...economyFiles, ...geographyFiles];
+    // ---------- QUESTION PAPERS (Alpha-2 Prelims Weekend Tests) ----------
+    const questionPapers = [
+        'Alpha-2 TEST 1 QUESTION PAPER.pdf',
+        'Alpha-2 TEST 2 QUESTION PAPER.pdf',
+        'alpha_2_Test_3 Question paper.pdf',
+        'ALPHA_2_TEST_4_Question_paper.pdf',
+        'ALPHA_2_TEST_5_Question_paper.pdf'
+    ];
+
+    // ---------- KEY PAPERS ----------
+    const keyPapers = [
+        'ALPHA-2 TEST 1  KEY PAPER.pdf',
+        'ALPHA 2 PRELIMS  KEY PAPER TEST 4.pdf',
+        'ALPHA 2 PRELIMS  KEY PAPER TEST 5.pdf'
+    ];
+
+    // ---------- EXPLANATION PAPERS ----------
+    const explanationPapers = [
+        'Alpha-2 TEST 1 EXPLANATION.pdf',
+        'Test -II (Alpha-II) Explanation Paper.pdf',
+        'alpha 2 TEST 3 EXPLANATION PAPER.pdf',
+        'alpha 2 TEST 3 EXPLANATION PAPER (2).pdf',
+        'ALPHA_2_TEST_4 EXPLANATION.pdf',
+        'Alpha_2_Test_5 EXPLANATION.pdf'
+    ];
+
+    // Combined allowed list
+    const allowedFiles = [
+        ...economyFiles,
+        ...geographyFiles,
+        ...questionPapers,
+        ...keyPapers,
+        ...explanationPapers
+    ];
 
     const loading      = document.getElementById('loading');
     const errorBox     = document.getElementById('error');
@@ -454,8 +490,14 @@
     let renderToken = 0;
     let observer = null;
 
+    // Determine back page
     const isEconomy = file && economyFiles.includes(file);
-    const backPage = isEconomy ? 'economy.html' : 'geography.html';
+    const isQuestionOrKey = file && (
+        questionPapers.includes(file) ||
+        keyPapers.includes(file) ||
+        explanationPapers.includes(file)
+    );
+    const backPage = isEconomy ? 'economy.html' : (isQuestionOrKey ? 'index.html' : 'geography.html');
 
     document.getElementById('backLink').href = backPage;
     document.getElementById('errorBackLink').href = backPage;
