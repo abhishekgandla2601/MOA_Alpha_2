@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -489,7 +490,7 @@
                 </div>
             </div>
 
-            <!-- 3. Poverty (NEW) -->
+            <!-- 3. Poverty -->
             <div class="col-12 col-sm-6 col-lg-4 study-item"
                  data-title="poverty absolute relative poverty line measurement india tendulkar causes government schemes">
                 <div class="study-card">
@@ -506,7 +507,7 @@
                 </div>
             </div>
 
-            <!-- 4. Unemployment (NEW) -->
+            <!-- 4. Unemployment -->
             <div class="col-12 col-sm-6 col-lg-4 study-item"
                  data-title="unemployment plfs labour force employed unemployed ups upss cws cds measures">
                 <div class="study-card">
@@ -523,14 +524,14 @@
                 </div>
             </div>
 
-            <!-- Tax Structure in India -->
+            <!-- 5. Tax Structure in India -->
             <div class="col-12 col-sm-6 col-lg-4 study-item"
-                 data-title="unemployment plfs labour force employed unemployed ups upss cws cds measures">
+                 data-title="tax structure taxation direct tax indirect tax gst income tax customs excise government revenue fiscal policy">
                 <div class="study-card">
                     <a href="1.TAX STRUCTURE IN INDIA.pdf">
                         <div class="image-wrap">
                             <img src="https://i.pinimg.com/236x/99/61/df/9961dfc99640aa2dfdb766aec7783cfd.jpg"
-                                 alt="Unemployment"
+                                 alt="Tax Structure in India"
                                  loading="lazy">
                         </div>
                         <div class="card-body text-center">
@@ -540,9 +541,9 @@
                 </div>
             </div>
 
-            <!--Public Finance Part-I -->
+            <!-- 6. Public Finance Part-I -->
             <div class="col-12 col-sm-6 col-lg-4 study-item"
-                 data-title="public finance part 1">
+                 data-title="public finance part 1 government budget receipts expenditure capital revenue fiscal policy">
                 <div class="study-card">
                     <a href="Public Finance--part-I.pdf">
                         <div class="image-wrap">
@@ -591,21 +592,38 @@
     // Dark / Light Mode
     const themeToggle = document.getElementById("themeToggle");
 
-    if (localStorage.getItem("alpha2-theme") === "dark") {
+    // Read the saved theme safely.
+    let savedTheme = "light";
+
+    try {
+        savedTheme = localStorage.getItem("alpha2-theme") || "light";
+    } catch (error) {
+        console.warn("Theme preference could not be read:", error);
+    }
+
+    if (savedTheme === "dark") {
         document.body.classList.add("dark-mode");
         themeToggle.textContent = "☀️ Light Mode";
     }
 
     themeToggle.addEventListener("click", function () {
         document.body.classList.toggle("dark-mode");
+
         const isDark = document.body.classList.contains("dark-mode");
-        localStorage.setItem("alpha2-theme", isDark ? "dark" : "light");
+
+        try {
+            localStorage.setItem("alpha2-theme", isDark ? "dark" : "light");
+        } catch (error) {
+            console.warn("Theme preference could not be saved:", error);
+        }
+
         themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
     });
 
     // Live Date and Time
     function updateClock() {
         const now = new Date();
+
         document.getElementById("dateTime").textContent =
             now.toLocaleDateString("en-IN", {
                 weekday: "long",
@@ -629,10 +647,14 @@
         let visibleCount = 0;
 
         studyItems.forEach(function (item) {
-            const title = item.dataset.title.toLowerCase();
+            const title = (item.dataset.title || "").toLowerCase();
             const show = title.includes(searchText);
+
             item.style.display = show ? "" : "none";
-            if (show) visibleCount++;
+
+            if (show) {
+                visibleCount++;
+            }
         });
 
         noResults.style.display = visibleCount === 0 ? "block" : "none";
@@ -641,25 +663,42 @@
     searchInput.addEventListener("input", filterCards);
 
     // Card Reveal Animation
-    const cardObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                cardObserver.unobserve(entry.target);
-            }
+    const studyCards = document.querySelectorAll(".study-card");
+
+    if ("IntersectionObserver" in window) {
+        const cardObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        studyCards.forEach(function (card) {
+            cardObserver.observe(card);
         });
-    }, { threshold: 0.08 });
+    } else {
+        // Fallback for older browsers.
+        studyCards.forEach(function (card) {
+            card.classList.add("visible");
+        });
+    }
 
-    document.querySelectorAll(".study-card").forEach(function (card) {
-        cardObserver.observe(card);
-    });
-
-    // Mouse Following Glow
+    // Mouse Following Glow (desktop devices only)
     const mouseGlow = document.getElementById("mouseGlow");
-    document.addEventListener("mousemove", function (event) {
-        mouseGlow.style.left = event.clientX + "px";
-        mouseGlow.style.top = event.clientY + "px";
-    });
+
+    if (
+        window.matchMedia &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+        document.addEventListener("mousemove", function (event) {
+            mouseGlow.style.left = event.clientX + "px";
+            mouseGlow.style.top = event.clientY + "px";
+        }, { passive: true });
+    } else {
+        mouseGlow.style.display = "none";
+    }
 
     // Scroll Progress and Back to Top
     const progress = document.getElementById("readingProgress");
@@ -667,30 +706,55 @@
 
     window.addEventListener("scroll", function () {
         const scrollTop = window.scrollY;
-        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const percentage = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+        const scrollHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const percentage = scrollHeight > 0
+            ? (scrollTop / scrollHeight) * 100
+            : 0;
 
         progress.style.width = percentage + "%";
-        backToTop.style.display = scrollTop > 350 ? "block" : "none";
-    });
 
+        backToTop.style.display =
+            scrollTop > 350 ? "block" : "none";
+    }, { passive: true });
+
+    // Back to Top
     backToTop.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
 
     // Open PDFs inside the Alpha-2 PDF reader
     document.querySelectorAll(".study-item a").forEach(function (link) {
         link.addEventListener("click", function (event) {
+            const pdfFile = link.getAttribute("href");
+
+            // Do not intercept non-PDF links.
+            if (!pdfFile || !pdfFile.toLowerCase().endsWith(".pdf")) {
+                return;
+            }
+
             event.preventDefault();
 
-            const pdfFile = link.getAttribute("href");
-            const topicTitle = link.querySelector(".card-title").textContent.trim();
+            const titleElement = link.querySelector(".card-title");
 
-            const viewerURL = new URL("pdf-viewer.html", window.location.href);
+            const topicTitle = titleElement
+                ? titleElement.textContent.trim()
+                : "Economy Study Material";
+
+            const viewerURL = new URL(
+                "pdf-viewer.html",
+                window.location.href
+            );
+
             viewerURL.searchParams.set("file", pdfFile);
             viewerURL.searchParams.set("title", topicTitle);
 
-            window.location.href = viewerURL.href;
+            window.location.assign(viewerURL.href);
         });
     });
 </script>

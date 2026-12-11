@@ -13,7 +13,7 @@
     <style>
         :root {
             --bg: #f5f7fa;
-            --surface: #ffffff;
+            --surface: #fff;
             --text: #172d42;
             --muted: #718092;
             --accent: #e87524;
@@ -34,21 +34,17 @@
         * { box-sizing: border-box; }
 
         html {
-            width: 100%;
-            min-height: 100%;
             scroll-behavior: smooth;
+            min-height: 100%;
         }
 
         body {
             margin: 0;
-            width: 100%;
             min-height: 100vh;
-            min-height: 100dvh;
             overflow-x: hidden;
             font-family: 'DM Sans', sans-serif;
             background: var(--bg);
             color: var(--text);
-            transition: background 0.25s, color 0.25s;
         }
 
         button { font-family: inherit; }
@@ -57,14 +53,9 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            width: 100%;
             background: var(--surface);
             border-bottom: 1px solid var(--border);
-            padding:
-                max(10px, env(safe-area-inset-top))
-                max(14px, env(safe-area-inset-right))
-                10px
-                max(14px, env(safe-area-inset-left));
+            padding: 10px 14px;
             box-shadow: var(--shadow);
         }
 
@@ -86,24 +77,35 @@
             letter-spacing: 1.5px;
         }
 
-        .theme-btn {
+        .theme-btn, .tool-btn {
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--text);
             border-radius: 10px;
-            padding: 9px 14px;
+            padding: 9px 12px;
+            min-height: 40px;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
             touch-action: manipulation;
-            transition: background 0.2s, transform 0.15s;
         }
 
-        .theme-btn:active { transform: scale(0.96); }
+        .theme-btn { padding: 9px 14px; }
+
+        .tool-btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .tool-btn.primary {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            text-decoration: none;
+        }
 
         .page-title {
-            width: 100%;
             max-width: 1400px;
             margin: 18px auto 12px;
             padding: 0 18px;
@@ -115,7 +117,6 @@
         }
 
         .toolbar {
-            width: 100%;
             max-width: 1400px;
             margin: 0 auto 14px;
             padding: 0 12px;
@@ -134,48 +135,6 @@
             gap: 6px;
         }
 
-        .tool-btn {
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
-            border-radius: 10px;
-            padding: 9px 12px;
-            min-height: 40px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            touch-action: manipulation;
-            transition: background 0.2s, transform 0.15s, opacity 0.2s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .tool-btn:hover:not(:disabled) {
-            background: color-mix(in srgb, var(--accent) 12%, var(--surface));
-        }
-
-        .tool-btn:active:not(:disabled) { transform: scale(0.96); }
-
-        .tool-btn:disabled {
-            opacity: 0.38;
-            cursor: not-allowed;
-        }
-
-        .tool-btn.primary {
-            background: var(--accent);
-            color: #fff;
-            border-color: var(--accent);
-        }
-
-        .tool-btn.primary:hover:not(:disabled) {
-            filter: brightness(1.08);
-            background: var(--accent);
-            color: #fff;
-        }
-
         .page-info {
             min-width: 88px;
             text-align: center;
@@ -183,7 +142,6 @@
             font-size: 13px;
             font-weight: 700;
             white-space: nowrap;
-            user-select: none;
         }
 
         .back-link {
@@ -219,28 +177,26 @@
             max-width: 100%;
             display: flex;
             justify-content: center;
+            overflow-x: auto;
             background: var(--surface);
             border-radius: 8px;
             box-shadow: var(--shadow);
-            overflow: hidden;
             border: 1px solid var(--border);
         }
 
         .pdf-page-wrap canvas {
             display: block;
-            max-width: 100%;
+            max-width: none;
             height: auto;
             background: #fff;
         }
 
         body.dark-mode .pdf-page-wrap canvas {
-            filter: brightness(0.97);
+            filter: brightness(.97);
         }
 
         #loading {
-            width: 100%;
             min-height: 55vh;
-            min-height: 55dvh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -270,7 +226,10 @@
             box-shadow: var(--shadow);
         }
 
-        #error h3 { color: var(--accent); margin-bottom: 10px; }
+        #error h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
 
         .scroll-hint {
             display: none;
@@ -295,41 +254,27 @@
             .tool-btn {
                 padding: 9px 11px;
                 min-height: 42px;
-                font-size: 12.5px;
+                font-size: 12px;
             }
 
-            .page-info { min-width: 78px; font-size: 12px; }
+            .page-info { min-width: 75px; font-size: 12px; }
             #pdfContainer { gap: 14px; }
-            .pdf-page-wrap { border-radius: 6px; }
         }
 
         @media (max-width: 480px) {
             .brand { font-size: 16px; }
             .theme-btn { padding: 8px 11px; font-size: 12px; }
             .toolbar-group { gap: 5px; }
-
-            .tool-btn {
-                padding: 8px 9px;
-                min-height: 40px;
-                font-size: 12px;
-            }
-
-            .page-info { min-width: 70px; font-size: 11.5px; }
+            .tool-btn { padding: 8px 9px; min-height: 40px; }
             #reader { padding: 0 4px 28px; }
             #pdfContainer { gap: 12px; }
-        }
-
-        @media (max-height: 500px) and (orientation: landscape) {
-            .page-title { margin: 8px auto; font-size: 18px; }
-            .toolbar { margin-bottom: 8px; gap: 6px; }
-            #pdfContainer { gap: 10px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
             }
         }
     </style>
@@ -352,20 +297,22 @@
     </div>
 
     <div class="toolbar-group">
-        <button class="tool-btn" id="prevBtn" disabled title="Previous page">← Prev</button>
+        <button class="tool-btn" id="prevBtn" disabled>← Prev</button>
         <span class="page-info" id="pageInfo">Page 0 of 0</span>
-        <button class="tool-btn" id="nextBtn" disabled title="Next page">Next →</button>
+        <button class="tool-btn" id="nextBtn" disabled>Next →</button>
     </div>
 
     <div class="toolbar-group">
-        <button class="tool-btn" id="zoomOut" title="Zoom out">−</button>
+        <button class="tool-btn" id="zoomOut" type="button">−</button>
         <span class="page-info" id="zoomLevel">100%</span>
-        <button class="tool-btn" id="zoomIn" title="Zoom in">+</button>
+        <button class="tool-btn" id="zoomIn" type="button">+</button>
     </div>
 
     <div class="toolbar-group">
-        <a class="tool-btn primary" id="downloadBtn" href="#" download style="display:none;">⬇ Download</a>
-        <button class="tool-btn" id="fullscreenBtn" title="Fullscreen">⛶ Full</button>
+        <a class="tool-btn primary" id="downloadBtn" href="#" download style="display:none;">
+            ⬇ Download
+        </a>
+        <button class="tool-btn" id="fullscreenBtn" type="button">⛶ Full</button>
     </div>
 </div>
 
@@ -378,12 +325,14 @@
 <div id="error">
     <h3>Unable to open PDF</h3>
     <p id="errorMessage">The requested PDF could not be loaded.</p>
-    <p>Please check that the PDF file exists in the same folder as this page.</p>
-    <a href="geography.html" class="back-link" id="errorBackLink">Return to study materials</a>
+    <p>Check that the PDF exists in the same folder as this page and that its filename matches exactly.</p>
+    <a href="geography.html" class="back-link" id="errorBackLink">
+        Return to study materials
+    </a>
 </div>
 
 <div class="scroll-hint" id="scrollHint">
-    Scroll freely through all pages • Use Prev / Next to jump
+    Scroll through all pages • Use Prev / Next to jump
 </div>
 
 <div id="reader">
@@ -391,16 +340,18 @@
 </div>
 
 <script type="module">
-    import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
+    import * as pdfjsLib from
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
 
+    /* URL PARAMETERS */
     const params = new URLSearchParams(window.location.search);
     const file = params.get('file');
     const title = params.get('title');
 
-    // ---------- ECONOMY FILES ----------
+    /* ECONOMY FILES */
     const economyFiles = [
         'Economy Syllabus@Civils@Sarvan sir.pdf',
         'National Income Accounting.pdf',
@@ -410,12 +361,12 @@
         'Public Finance--part-I.pdf'
     ];
 
-    // ---------- SYLLABUS FILES ----------
+    /* SYLLABUS FILES */
     const syllabusFiles = [
         'UPSC CSE COMPLETE MICRO SYLLABUS.pdf'
     ];
 
-    // ---------- GEOGRAPHY FILES ----------
+    /* GEOGRAPHY FILES */
     const geographyFiles = [
         'Continental Drifting.pdf',
         'India Geography.pdf',
@@ -445,7 +396,7 @@
         'Insolation and Heat Budget.pdf'
     ];
 
-    // ---------- QUESTION PAPERS ----------
+    /* TEST QUESTION PAPERS */
     const questionPapers = [
         'Alpha-2 TEST 1 QUESTION PAPER.pdf',
         'Alpha-2 TEST 2 QUESTION PAPER.pdf',
@@ -455,7 +406,7 @@
         'ALPHA_2_TEST_6_Question_paper_with_Mains.pdf'
     ];
 
-    // ---------- KEY PAPERS ----------
+    /* TEST KEY PAPERS */
     const keyPapers = [
         'ALPHA-2 TEST 1  KEY PAPER.pdf',
         'ALPHA 2 PRELIMS  KEY PAPER TEST 4.pdf',
@@ -463,7 +414,7 @@
         'ALPHA 2 PRELIMS  KEY PAPER TEST 6.pdf'
     ];
 
-    // ---------- EXPLANATION PAPERS ----------
+    /* TEST EXPLANATION PAPERS */
     const explanationPapers = [
         'Alpha-2 TEST 1 EXPLANATION.pdf',
         'Test -II (Alpha-II) Explanation Paper.pdf',
@@ -473,7 +424,7 @@
         'Alpha_2_Test_5 EXPLANATION.pdf'
     ];
 
-    // ---------- COMBINED ALLOWED FILES ----------
+    /* ALLOWED PDF FILES */
     const allowedFiles = [
         ...syllabusFiles,
         ...economyFiles,
@@ -483,6 +434,7 @@
         ...explanationPapers
     ];
 
+    /* PAGE ELEMENTS */
     const loading = document.getElementById('loading');
     const errorBox = document.getElementById('error');
     const reader = document.getElementById('reader');
@@ -498,23 +450,23 @@
     let currentPage = 1;
     let zoom = 1;
     let pageCanvases = [];
-    let isRendering = false;
-    let renderToken = 0;
     let observer = null;
 
-    // ---------- DETERMINE BACK PAGE ----------
-    const isSyllabus = file && syllabusFiles.includes(file);
-    const isEconomy = file && economyFiles.includes(file);
+    // Every redraw is queued to prevent overlapping canvas rendering.
+    let renderQueue = Promise.resolve();
 
-    const isQuestionOrKey = file && (
+    /* DETERMINE BACK PAGE */
+    const isSyllabus = syllabusFiles.includes(file);
+    const isEconomy = economyFiles.includes(file);
+
+    const isTestFile =
         questionPapers.includes(file) ||
         keyPapers.includes(file) ||
-        explanationPapers.includes(file)
-    );
+        explanationPapers.includes(file);
 
     let backPage = 'geography.html';
 
-    if (isSyllabus || isQuestionOrKey) {
+    if (isSyllabus || isTestFile) {
         backPage = 'index.html';
     } else if (isEconomy) {
         backPage = 'economy.html';
@@ -528,34 +480,29 @@
 
     document.title = (title || 'PDF Viewer') + ' | Alpha-2';
 
-    // ---------- DOWNLOAD BUTTON ----------
+    /* DOWNLOAD BUTTON */
     if (file && allowedFiles.includes(file)) {
-        downloadBtn.href = encodeURI(file);
+        downloadBtn.href = new URL(file, window.location.href).href;
         downloadBtn.setAttribute('download', file);
         downloadBtn.style.display = 'inline-flex';
     }
 
-    // ---------- ERROR HANDLING ----------
+    /* ERROR HANDLING */
     function showError(message) {
         loading.style.display = 'none';
         reader.style.display = 'none';
         scrollHint.style.display = 'none';
         errorBox.style.display = 'block';
-
         document.getElementById('errorMessage').textContent = message;
     }
 
-    // ---------- AVAILABLE WIDTH ----------
+    /* AVAILABLE WIDTH */
     function getAvailableWidth() {
         const padding = window.innerWidth <= 600 ? 16 : 32;
-
-        return Math.max(
-            260,
-            Math.min(window.innerWidth, 1400) - padding
-        );
+        return Math.max(260, Math.min(window.innerWidth, 1400) - padding);
     }
 
-    // ---------- NAVIGATION ----------
+    /* PAGE NAVIGATION */
     function updateNavigation() {
         if (!pdfDoc) return;
 
@@ -565,16 +512,27 @@
         prevBtn.disabled = currentPage <= 1;
         nextBtn.disabled = currentPage >= pdfDoc.numPages;
 
-        zoomLevelEl.textContent =
-            Math.round(zoom * 100) + '%';
+        zoomLevelEl.textContent = Math.round(zoom * 100) + '%';
     }
 
-    // ---------- RENDER ALL PAGES ----------
-    async function renderAllPages() {
-        if (!pdfDoc || isRendering) return;
+    /* QUEUED RENDERING */
+    function renderAllPages() {
+        if (!pdfDoc) return Promise.resolve();
 
-        const token = ++renderToken;
-        isRendering = true;
+        renderQueue = renderQueue
+            .catch(() => {})
+            .then(() => renderPages());
+
+        return renderQueue;
+    }
+
+    async function renderPages() {
+        if (!pdfDoc) return;
+
+        if (observer) {
+            observer.disconnect();
+            observer = null;
+        }
 
         pdfContainer.innerHTML = '';
         pageCanvases = [];
@@ -583,39 +541,32 @@
         const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 
         try {
-            for (let i = 1; i <= pdfDoc.numPages; i++) {
-                if (token !== renderToken) return;
-
-                const page = await pdfDoc.getPage(i);
+            for (let pageNumber = 1; pageNumber <= pdfDoc.numPages; pageNumber++) {
+                const page = await pdfDoc.getPage(pageNumber);
                 const baseViewport = page.getViewport({ scale: 1 });
 
-                const fitScale =
-                    availableWidth / baseViewport.width;
-
+                const fitScale = availableWidth / baseViewport.width;
                 const scale = Math.min(fitScale * zoom, 3.2);
-
                 const viewport = page.getViewport({ scale });
 
                 const wrap = document.createElement('div');
                 wrap.className = 'pdf-page-wrap';
-                wrap.dataset.page = i;
+                wrap.dataset.page = pageNumber;
 
                 const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
+                const context = canvas.getContext('2d');
 
-                const outputW =
-                    Math.floor(viewport.width * pixelRatio);
+                if (!context) {
+                    throw new Error('Unable to create a canvas rendering context.');
+                }
 
-                const outputH =
-                    Math.floor(viewport.height * pixelRatio);
-
-                canvas.width = outputW;
-                canvas.height = outputH;
+                canvas.width = Math.floor(viewport.width * pixelRatio);
+                canvas.height = Math.floor(viewport.height * pixelRatio);
 
                 canvas.style.width = viewport.width + 'px';
                 canvas.style.height = viewport.height + 'px';
 
-                ctx.setTransform(
+                context.setTransform(
                     pixelRatio, 0, 0, pixelRatio, 0, 0
                 );
 
@@ -623,83 +574,77 @@
                 pdfContainer.appendChild(wrap);
 
                 pageCanvases.push({
-                    wrap,
-                    canvas,
-                    pageNum: i
+                    wrap: wrap,
+                    canvas: canvas,
+                    pageNum: pageNumber
                 });
 
                 await page.render({
-                    canvasContext: ctx,
+                    canvasContext: context,
                     viewport: viewport
                 }).promise;
             }
 
-            if (token !== renderToken) return;
-
             setupScrollObserver();
             updateNavigation();
 
-        } catch (err) {
-            console.error('Render error:', err);
-
-            if (token === renderToken) {
-                showError('Failed to render pages. Try refreshing.');
-            }
-
-        } finally {
-            if (token === renderToken) {
-                isRendering = false;
-            }
+        } catch (error) {
+            console.error('PDF rendering error:', error);
+            showError('The PDF was found, but one or more pages could not be rendered.');
+            throw error;
         }
     }
 
-    // ---------- SCROLL OBSERVER ----------
+    /* SCROLL OBSERVER */
     function setupScrollObserver() {
         if (observer) observer.disconnect();
 
+        if (!('IntersectionObserver' in window)) {
+            return;
+        }
+
         observer = new IntersectionObserver((entries) => {
-            let best = null;
+            let bestEntry = null;
             let bestRatio = 0;
 
-            entries.forEach(entry => {
+            entries.forEach((entry) => {
                 if (
                     entry.isIntersecting &&
                     entry.intersectionRatio > bestRatio
                 ) {
                     bestRatio = entry.intersectionRatio;
-                    best = entry.target;
+                    bestEntry = entry;
                 }
             });
 
-            if (best) {
-                const p = parseInt(best.dataset.page, 10);
+            if (bestEntry) {
+                const pageNumber = Number(bestEntry.target.dataset.page);
 
-                if (p && p !== currentPage) {
-                    currentPage = p;
+                if (pageNumber) {
+                    currentPage = pageNumber;
                     updateNavigation();
                 }
             }
-
         }, {
             root: null,
             rootMargin: '-30% 0px -30% 0px',
             threshold: [0.1, 0.3, 0.5, 0.7]
         });
 
-        pageCanvases.forEach(item => {
+        pageCanvases.forEach((item) => {
             observer.observe(item.wrap);
         });
     }
 
-    // ---------- SCROLL TO PAGE ----------
-    function scrollToPage(pageNum, smooth = true) {
+    /* SCROLL TO PAGE */
+    function scrollToPage(pageNumber, smooth = true) {
         const item = pageCanvases.find(
-            p => p.pageNum === pageNum
+            (page) => page.pageNum === pageNumber
         );
 
         if (!item) return;
 
-        currentPage = pageNum;
+        currentPage = pageNumber;
         updateNavigation();
 
         item.wrap.scrollIntoView({
@@ -708,18 +653,20 @@
         });
     }
 
-    // ---------- LOAD PDF ----------
+    /* LOAD PDF */
     async function loadPDF() {
         if (!file || !allowedFiles.includes(file)) {
             showError(
-                'Invalid PDF file. Please open the document from the subject page.'
+                'Invalid PDF file. Open this document from the relevant study-material page.'
             );
             return;
         }
 
         try {
+            const pdfURL = new URL(file, window.location.href).href;
+
             const loadingTask = pdfjsLib.getDocument({
-                url: encodeURI(file)
+                url: pdfURL
             });
 
             pdfDoc = await loadingTask.promise;
@@ -730,70 +677,72 @@
 
             await renderAllPages();
 
-        } catch (err) {
-            console.error('PDF load error:', err);
+        } catch (error) {
+            console.error('PDF loading error:', error);
 
             showError(
-                'Unable to load the PDF. Check the filename, file location and internet connection.'
+                'Unable to load this PDF. Check that the filename and file location are correct, and that the PDF is uploaded to your repository.'
             );
         }
     }
 
-    // ---------- PREVIOUS PAGE ----------
+    /* PREVIOUS PAGE */
     prevBtn.addEventListener('click', () => {
         if (currentPage > 1) {
             scrollToPage(currentPage - 1);
         }
     });
 
-    // ---------- NEXT PAGE ----------
+    /* NEXT PAGE */
     nextBtn.addEventListener('click', () => {
         if (pdfDoc && currentPage < pdfDoc.numPages) {
             scrollToPage(currentPage + 1);
         }
     });
 
-    // ---------- ZOOM IN ----------
+    /* ZOOM IN */
     document.getElementById('zoomIn').addEventListener('click', async () => {
-        const keepPage = currentPage;
+        if (!pdfDoc) return;
 
+        const keepPage = currentPage;
         zoom = Math.min(zoom + 0.15, 2.8);
 
         await renderAllPages();
         scrollToPage(keepPage, false);
     });
 
-    // ---------- ZOOM OUT ----------
+    /* ZOOM OUT */
     document.getElementById('zoomOut').addEventListener('click', async () => {
-        const keepPage = currentPage;
+        if (!pdfDoc) return;
 
+        const keepPage = currentPage;
         zoom = Math.max(zoom - 0.15, 0.55);
 
         await renderAllPages();
         scrollToPage(keepPage, false);
     });
 
-    // ---------- KEYBOARD NAVIGATION ----------
-    document.addEventListener('keydown', (e) => {
+    /* KEYBOARD NAVIGATION */
+    document.addEventListener('keydown', (event) => {
         if (
-            e.altKey ||
-            e.ctrlKey ||
-            e.metaKey ||
-            e.shiftKey
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey
         ) return;
 
-        const t = e.target;
+        const target = event.target;
 
         if (
-            t instanceof HTMLElement &&
-            t.closest('input, textarea, select, button, a, [contenteditable]')
+            target instanceof HTMLElement &&
+            target.closest('input, textarea, select, button, a, [contenteditable]')
         ) return;
 
         if (
-            e.key === 'ArrowRight' ||
-            e.key === 'PageDown'
+            event.key === 'ArrowRight' ||
+            event.key === 'PageDown'
         ) {
-            e.preventDefault();
+            event.preventDefault();
 
             if (pdfDoc && currentPage < pdfDoc.numPages) {
                 scrollToPage(currentPage + 1);
@@ -801,28 +750,28 @@
         }
 
         if (
-            e.key === 'ArrowLeft' ||
-            e.key === 'PageUp'
+            event.key === 'ArrowLeft' ||
+            event.key === 'PageUp'
         ) {
-            e.preventDefault();
+            event.preventDefault();
 
             if (currentPage > 1) {
                 scrollToPage(currentPage - 1);
             }
         }
 
-        if (e.key === 'Home') {
-            e.preventDefault();
+        if (event.key === 'Home') {
+            event.preventDefault();
             scrollToPage(1);
         }
 
-        if (e.key === 'End' && pdfDoc) {
-            e.preventDefault();
+        if (event.key === 'End' && pdfDoc) {
+            event.preventDefault();
             scrollToPage(pdfDoc.numPages);
         }
     });
 
-    // ---------- FULLSCREEN ----------
+    /* FULLSCREEN */
     document.getElementById('fullscreenBtn').addEventListener('click', async () => {
         try {
             if (!document.fullscreenElement) {
@@ -830,13 +779,12 @@
             } else {
                 await document.exitFullscreen();
             }
-
-        } catch (err) {
-            console.error('Fullscreen error:', err);
+        } catch (error) {
+            console.error('Fullscreen error:', error);
         }
     });
 
-    // ---------- THEME ----------
+    /* THEME */
     const themeToggle = document.getElementById('themeToggle');
 
     function applyTheme(theme) {
@@ -844,12 +792,12 @@
 
         document.body.classList.toggle('dark-mode', dark);
 
-        themeToggle.textContent =
-            dark ? '☀️ Theme' : '🌙 Theme';
+        themeToggle.textContent = dark
+            ? '☀️ Theme'
+            : '🌙 Theme';
 
-        document.querySelector(
-            'meta[name="theme-color"]'
-        ).content = dark ? '#101d29' : '#f5f7fa';
+        document.querySelector('meta[name="theme-color"]').content =
+            dark ? '#101d29' : '#f5f7fa';
     }
 
     themeToggle.addEventListener('click', () => {
@@ -858,38 +806,46 @@
 
         const theme = isDark ? 'dark' : 'light';
 
-        localStorage.setItem('alpha2-theme', theme);
+        try {
+            localStorage.setItem('alpha2-theme', theme);
+        } catch (error) {
+            // Continue without persistent theme storage.
+        }
 
         applyTheme(theme);
     });
 
-    applyTheme(
-        localStorage.getItem('alpha2-theme') || 'light'
-    );
+    let initialTheme = 'light';
 
-    // ---------- RESPONSIVE RESIZE ----------
+    try {
+        initialTheme = localStorage.getItem('alpha2-theme') || 'light';
+    } catch (error) {
+        // Use the default light theme.
+    }
+
+    applyTheme(initialTheme);
+
+    /* RESPONSIVE RESIZE */
     let resizeTimer;
 
     function handleResize() {
         clearTimeout(resizeTimer);
 
         resizeTimer = setTimeout(async () => {
-            if (pdfDoc) {
-                const keepPage = currentPage;
+            if (!pdfDoc) return;
 
-                await renderAllPages();
+            const keepPage = currentPage;
 
-                scrollToPage(keepPage, false);
-            }
-        }, 280);
+            await renderAllPages();
+            scrollToPage(keepPage, false);
+        }, 300);
     }
 
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleResize);
 
-    // ---------- START ----------
+    /* START */
     loadPDF();
-
 </script>
 
 </body>
