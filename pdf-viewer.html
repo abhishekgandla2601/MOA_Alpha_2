@@ -549,25 +549,19 @@
        BACK PAGE
     ===================================================== */
 
+    /*
+       Corrected:
+       Only use arrays that are actually declared above.
+       This prevents a ReferenceError from stopping PDF loading.
+    */
+
     let backPage = 'index.html';
 
     if (file && economyFiles.includes(file)) {
         backPage = 'economy.html';
-    }
-
-    if (file && geographyFiles.includes(file)) {
+    } else if (file && geographyFiles.includes(file)) {
         backPage = 'geography.html';
-    }
-
-    if (
-        file &&
-        (
-            syllabusFiles.includes(file) ||
-            questionPapers.includes(file) ||
-            keyPapers.includes(file) ||
-            explanationPapers.includes(file)
-        )
-    ) {
+    } else if (file && syllabusFiles.includes(file)) {
         backPage = 'index.html';
     }
 
